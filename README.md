@@ -23,14 +23,14 @@ Idiomas: español (`/`), inglés (`/en/`) y portugués de Brasil (`/pt/`).
 ├── robots.txt                  ← Permisos para buscadores
 ├── site.webmanifest            ← Config PWA (íconos icon-192 / icon-512)
 │
-├── og-image-v2.jpg             ← Imagen al compartir en redes y WhatsApp (1200×630), español (v4.8: logo en círculo)
-├── og-image-en.jpg / og-image-pt.jpg ← La misma imagen en inglés y en portugués
+├── og-image-es-v3.jpg          ← Imagen al compartir en redes y WhatsApp (1200×630), español (v5.0: negro, cobalto y lima)
+├── og-image-en-v3.jpg / og-image-pt-v3.jpg ← La misma imagen en inglés y en portugués
 ├── kondorlogo-circular.png     ← Logo en círculo con aro lima, 1024 px (datos estructurados: lo que Google asocia a la marca)
 ├── kondorlogo1.webp            ← Logo cóndor 640 px (barra, hero, menú y pie; el CSS lo recorta en círculo en barra y pie)
 ├── favicon.ico (16/32/48) / favicon-16x16.png / favicon-32x32.png / favicon-96x96.png ← Logo en círculo con aro lima
-├── apple-touch-icon.png        ← 180 px, fondo violeta sin transparencia (iOS pone negro en lo transparente)
+├── apple-touch-icon.png        ← 180 px, fondo cobalto sin transparencia (iOS pone negro en lo transparente)
 ├── icon-192.png / icon-512.png ← Íconos de la app web (manifest), en círculo
-├── og-image.jpg / kondorlogo1.png / kondorlogo2.png ← Versiones anteriores, ya sin uso en las páginas
+├── og-image.jpg / og-image-v2.jpg / og-image-en.jpg / og-image-pt.jpg / kondorlogo1.png / kondorlogo2.png ← Versiones anteriores (paleta violeta), ya sin uso en las páginas
 │
 └── logos de clientes (reemplazar con logos reales):
     ├── logo-save.webp              260×120px, fondo transparente
@@ -79,25 +79,34 @@ y en las opciones del formulario (`servicio`).
   (por ejemplo `es_en_nav`, `es_pt_menu`). Los demás eventos usan las mismas etiquetas en los tres idiomas.
 - Search Console: en *Rendimiento*, filtrar por página que contiene `/en/` o `/pt/`.
 
-## 🔖 Íconos y logo (v4.8)
+## 🔖 Íconos y logo (v5.0)
 
-- Los íconos del navegador y de Google se piden con `?v=2` (`favicon.ico?v=2`, etc.), para que tomen la versión nueva.
-  **Si se cambian otra vez, subir a `?v=3` en las 8 páginas**: Google pide que la dirección del favicon no cambie seguido.
+- Los íconos del navegador y de Google, y el logo, se piden con `?v=3` (`favicon.ico?v=3`, `kondorlogo1.webp?v=3`, etc.),
+  para que tomen la versión nueva (cobalto y lima).
+  **Si se cambian otra vez, subir a `?v=4` en las 8 páginas**: Google pide que la dirección del favicon no cambie seguido.
 - Google toma el favicon de la página de inicio. Tarda de días a semanas en actualizarlo; se acelera pidiendo la
   indexación de `https://kondorflow.com/` en Search Console (Inspección de URL).
-- La imagen social lleva versión en el nombre cuando cambia (`og-image-v2.jpg`): WhatsApp y Facebook la guardan por dirección.
+- La imagen social lleva versión en el nombre cuando cambia (`og-image-es-v3.jpg`): WhatsApp y Facebook la guardan por dirección.
 
-## 🎨 Sistema de diseño (v3)
+## 🎨 Sistema de diseño (v5 · tema oscuro)
 
-Los colores están como variables en el `:root` de cada página.
+Los colores están como variables en el `:root` de cada página. Negro = superficie · Cobalto = marca y profundidad · Lima = acción.
 
 | Rol | Color | Uso |
 |---|---|---|
-| Violeta eléctrico | `#4B02F3` | Botones, enlaces, íconos y foco |
-| Violeta profundo | `#490FCD` | Hover de botones y enlaces |
-| Verde lima | `#C1FF72` | Logo, indicador "Disponible", acentos sobre la barra púrpura y botón flotante de WhatsApp |
-| Tinta | `#181336` | Titulares, secciones oscuras y footer |
-| Papel / tinte | `#F7F6FB` / `#F2EEFF` | Secciones alternas y chips de íconos |
+| Midnight Black | `#030407` | Fondo de la página |
+| Electric Cobalt Blue | `#1558C9` | Logo, banda de valores, llamado final, fichas de íconos, aros y resplandores |
+| Acid Lime | `#D4FF24` | Botones y enlaces que llevan a contactar (texto negro encima), logo, foco e indicador "Disponible" |
+| Azul hielo | `#8AACE4` | Cobalto + 50 % de blanco: etiquetas, enlaces y cursivas sobre negro (el cobalto puro no alcanza el contraste para texto) |
+| Superficies | `#040B17` / `#061022` | Negro + 8 % y + 14 % de cobalto: secciones alternas y tarjetas |
+| Texto | `#FFFFFF` / `#D7DBE1` / `#97A0AF` | Titulares / lectura / secundario |
+
+- El cobalto **no** se usa para texto sobre negro (3,2:1): para eso está el azul hielo (8,9:1) o el lima (17,7:1).
+- Efectos: curvas de nivel (una máscara SVG generada, variable `--topo`), barra de vidrio, resplandores cobalto y un único
+  destello sobre la promesa del título al cargar. Nada queda en movimiento y todo respeta "reducir movimiento".
+- El titular y el subtítulo de la portada **no llevan animación de entrada**: son el texto más grande de la primera pantalla
+  (el LCP que mide Google) y tienen que pintarse en el primer cuadro. La etiqueta, los botones y las garantías sí entran con `rise`.
+- `theme-color`, `color-scheme` y `site.webmanifest` van en negro `#030407`.
 
 Tipografías: Plus Jakarta Sans (titulares, botones, etiquetas y logotipo), Inter (texto e interfaz) y Playfair Display en cursiva (palabra destacada de los titulares). Íconos: Lucide (licencia ISC).
 
