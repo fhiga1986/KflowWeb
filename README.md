@@ -110,6 +110,8 @@ Los colores están como variables en el `:root` de cada página. Negro = superfi
 - Llamado final y proceso (v5.2): con mouse, las curvas de nivel del panel azul del final se desplazan y una luz sigue al
   cursor; la primera vez que aparecen los pasos del proceso, la línea que los une se dibuja y cada aro se enciende (en
   todos los dispositivos, una sola vez). Sin JavaScript o con "reducir movimiento", igual que antes.
+- Paso activo (v5.3): con mouse sobre un paso del proceso, su número crece con un halo lima y, en la computadora, la línea se
+  enciende desde el paso 1 hasta ese paso. Al salir vuelve a como estaba. En celular y con "reducir movimiento", igual que antes.
 - El titular y el subtítulo de la portada **no llevan animación de entrada**: son el texto más grande de la primera pantalla
   (el LCP que mide Google) y tienen que pintarse en el primer cuadro. La etiqueta, los botones y las garantías sí entran con `rise`.
 - `theme-color`, `color-scheme` y `site.webmanifest` van en negro `#030407`.

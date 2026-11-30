@@ -757,7 +757,8 @@ a{color:var(--color-ice)}
    sola vez y termina igual que antes. Lo arma el script (clase kf-armed) solo si los pasos todavía están más abajo de
    la pantalla; sin script, con "reducir movimiento" o al imprimir, el proceso queda como antes. Solo cambian una escala
    y el color de los aros: ni la maqueta ni el color de ningún texto. Las transiciones van solo en el estado dibujado:
-   armarlo es instantáneo (si no, los aros se apagarían despacio, con las mismas demoras).
+   armarlo es instantáneo (si no, los aros se apagarían despacio, con las mismas demoras). Cuando terminó de dibujarse
+   todo, el script quita sus clases (v5.3): el proceso vuelve a sus reglas de siempre y lo que se vea es lo mismo.
    (No usa animaciones ligadas al desplazamiento, animation-timeline: el validador del W3C todavía no las conoce) */
 @media screen and (prefers-reduced-motion:no-preference){
   .steps.kf-armed::before{transform:scaleX(0);transform-origin:left center}
@@ -776,6 +777,28 @@ a{color:var(--color-ice)}
 @media screen and (prefers-reduced-motion:no-preference) and (max-width:768px){
   .steps.kf-armed .step:not(:last-child)::after{transform:scaleY(0);transform-origin:center top}
   .steps.kf-armed .step.is-drawn:not(:last-child)::after{transform:none;transition:transform .5s ease-out .25s}
+}
+
+/* Paso activo (v5.3): con el mouse sobre un paso (su número, su título o su texto), el número crece con un pequeño
+   rebote y lo rodea un halo lima; en la computadora, además, la línea se enciende en lima desde el paso 1 hasta ese
+   paso: "hasta acá llegaste". Al salir, todo vuelve a como estaba. Solo con mouse o trackpad, sin "reducir movimiento"
+   y con el proceso ya dibujado (sin kf-armed). Cambian una escala y dos opacidades: ni la maqueta ni el color de ningún
+   texto, y nada parece un botón (el cursor sigue siendo la flecha). La línea tarda 0,15 s en replegarse, para no
+   parpadear al cruzar el espacio entre dos pasos. Sin :has() (navegadores anteriores a 2023), solo falta la línea.
+   El número tiene scale(1) en reposo: pasar de transform none a una escala obliga al navegador a recalcular la maqueta
+   en cada entrada y salida (lo midió profundidad.js: 7 veces en 4 s); de una escala a otra, no */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .steps:not(.kf-armed) .step-n{transform:scale(1);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .steps:not(.kf-armed) .step-n::before{content:"";position:absolute;inset:-7px;z-index:-1;border-radius:50%;box-shadow:0 0 20px 1px rgba(var(--color-accent-rgb),.4);opacity:0;transition:opacity .3s ease-out;pointer-events:none}
+  .steps:not(.kf-armed) .step:hover .step-n{transform:scale(1.22)}
+  .steps:not(.kf-armed) .step:hover .step-n::before{opacity:1}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (min-width:1025px){
+  .steps:not(.kf-armed)::after{content:"";position:absolute;top:22.5px;left:12.5%;right:12.5%;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(var(--color-accent-rgb),.85),rgba(var(--color-accent-rgb),.55));transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1) .15s;pointer-events:none}
+  .steps:not(.kf-armed):has(.step:hover)::after{transition-delay:0s}
+  .steps:not(.kf-armed):has(.step:nth-child(2):hover)::after{transform:scaleX(.3333)}
+  .steps:not(.kf-armed):has(.step:nth-child(3):hover)::after{transform:scaleX(.6667)}
+  .steps:not(.kf-armed):has(.step:nth-child(4):hover)::after{transform:scaleX(1)}
 }
 
 /* =====================================================
@@ -1990,16 +2013,23 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
 // Proceso (v5.2): la primera vez que los pasos entran en pantalla, la línea se dibuja y los aros se encienden (el CSS
 // dice cómo). Solo se arma si los pasos todavía están más abajo de la pantalla: si ya se ven (enlace a #proceso, recarga
 // a mitad de página), quedan como siempre, sin apagarse y volver a encenderse. Sin "reducir movimiento".
+// Cuando ya se dibujó todo (v5.3), espera a que terminen las transiciones (la más larga, 1,5 s) y quita sus clases: el
+// proceso vuelve a sus reglas de siempre, se ve igual, y el "paso activo" (que espera a que no haya kf-armed) empieza a andar.
 (() => {
   const steps = document.querySelector('.steps');
   const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)');
   if (!steps || !calm || !calm.matches || !('IntersectionObserver' in window)) return;
   if (steps.getBoundingClientRect().top < window.innerHeight) return;
+  const items = [...steps.querySelectorAll('.step')];
   const io = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); }
+    if ([steps, ...items].every(el => el.classList.contains('is-drawn'))) {
+      io.disconnect();
+      setTimeout(() => { for (const el of [steps, ...items]) el.classList.remove('kf-armed', 'is-drawn'); }, 1700);
+    }
   }, { rootMargin: '0px 0px -25% 0px' });
   steps.classList.add('kf-armed');
-  for (const el of [steps, ...steps.querySelectorAll('.step')]) io.observe(el);
+  for (const el of [steps, ...items]) io.observe(el);
 })();
 
 // Logos de clientes: se muestran solos cuando el archivo es un logo real (no el marcador de 1×1 px)
