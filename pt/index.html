@@ -721,6 +721,28 @@ a{color:var(--color-ice)}
 .hv-chip-a{top:15%;left:-4%}
 .hv-chip-b{bottom:11%;right:-3%}
 .hv-chip-c{top:1%;right:2%}
+/* Profundidad 3D (v5.1). Solo con mouse o trackpad, sin "reducir movimiento" y desde 1280 px: en celular, tableta y
+   ventanas más angostas queda como antes (entre 901 y 1279 px la tarjeta de la derecha está a 10 px del borde de la
+   pantalla y, al acercarse, se cortaría).
+   Mientras el cursor se mueve sobre el hero, la composición mira hacia él y sus capas se separan: el resplandor y el aro
+   van al fondo y las tarjetas se acercan (--z: distancia de cada capa). El script escribe la transformación de cada capa;
+   al salir del hero la composición vuelve a quedar plana, el script borra lo que escribió y queda igual que la v5.0.
+   --tilt: 1 = la composición entera, con el cóndor, se inclina hacia el cursor; 0 = el cóndor queda quieto y de frente,
+   y lo que lo rodea se desplaza en profundidad (no se lo contra-rota: un plano de frente que corta al aro inclinado
+   hace que Chrome pierda las esquinas redondeadas de la placa).
+   Las tarjetas llevan aquí el fondo sólido en lugar del vidrio: con transformaciones 3D, Safari dibuja mal el desenfoque
+   de fondo (WebKit, error 252181) y Firefox no lo aplica (Mozilla, error 1952612). Al acercarse proyectan más sombra */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (min-width:1280px){
+  .hero-visual{--lift:0;--tilt:1;pointer-events:none}
+  .hero-visual.is-3d{transform-style:preserve-3d}
+  .hv-chip{background:rgba(var(--color-bg-rgb),.88);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 calc(18px + var(--lift) * 14px) calc(36px + var(--lift) * 22px) -16px rgba(var(--color-bg-rgb),.9)}
+  .hv-orb{--z:-80px}
+  .hv-ring{--z:-40px}
+  .hv-logo{--z:0px}
+  .hv-chip-c{--z:60px}
+  .hv-chip-a{--z:90px}
+  .hv-chip-b{--z:75px}
+}
 
 /* =====================================================
    FRANJA DE VALORES — banda cobalto (estática: sin marquesina en movimiento)
@@ -1803,6 +1825,71 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
     }, { passive: true });
   });
 }
+
+// Profundidad 3D del hero (v5.1): la composición del logo mira hacia el cursor y sus capas se separan. Solo con mouse o
+// trackpad, sin "reducir movimiento" y desde 1280 px (las mismas condiciones que su CSS). Se mueve únicamente mientras el
+// cursor se mueve sobre el hero; al salir vuelve a quedar plana y el ciclo se detiene: no queda nada moviéndose solo.
+// Escribe la transformación de cada capa (y no variables que heredan todas): así el navegador no recalcula los estilos de
+// todo lo que hay adentro en cada cuadro, ni vuelve a pintar nada.
+(() => {
+  const hero = document.getElementById('hero');
+  const vis = hero && hero.querySelector('.hero-visual');
+  const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 1280px)');
+  if (!vis || !fine) return;
+  const MAX_X = 7, MAX_Y = 10;                     // inclinación máxima, en grados
+  const cur = { rx: 0, ry: 0, lift: 0 }, tgt = { rx: 0, ry: 0, lift: 0 };
+  let box = null, layers = null, tilt = 1, lift = 0, frame = 0, last = 0;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  const reset = () => {                            // en reposo: sin nada escrito, igual que la v5.0
+    if (frame) cancelAnimationFrame(frame);
+    frame = last = 0;
+    cur.rx = cur.ry = cur.lift = tgt.rx = tgt.ry = tgt.lift = lift = 0;
+    vis.classList.remove('is-3d');
+    vis.style.removeProperty('transform'); vis.style.removeProperty('--lift');
+    if (layers) layers.forEach(([el]) => el.style.removeProperty('transform'));
+    layers = null;
+  };
+  const paint = () => {
+    if (!layers) {                                 // --tilt y --z salen del CSS
+      tilt = parseFloat(getComputedStyle(vis).getPropertyValue('--tilt')) || 0;
+      layers = [...vis.children].map(el => [el, parseFloat(getComputedStyle(el).getPropertyValue('--z')) || 0]);
+    }
+    vis.style.transform = `perspective(1000px) rotateX(${(cur.rx * tilt).toFixed(2)}deg) rotateY(${(cur.ry * tilt).toFixed(2)}deg)`;
+    const sx = cur.ry / MAX_Y * (1 - tilt) * 0.17, sy = cur.rx / MAX_X * (1 - tilt) * -0.12;
+    for (const [el, z] of layers) el.style.transform = `translate3d(${(sx * z).toFixed(1)}px,${(sy * z).toFixed(1)}px,${(cur.lift * z).toFixed(1)}px)`;
+    if (cur.lift !== lift) { lift = cur.lift; vis.style.setProperty('--lift', lift.toFixed(3)); }  // sombra de las tarjetas
+  };
+  const step = now => {
+    const k = 1 - Math.pow(0.84, Math.min(64, now - (last || now - 16.7)) / 16.7);
+    last = now;
+    let busy = false;
+    for (const p in cur) {
+      cur[p] += (tgt[p] - cur[p]) * k;
+      if (Math.abs(tgt[p] - cur[p]) < (p === 'lift' ? 0.002 : 0.02)) cur[p] = tgt[p]; else busy = true;
+    }
+    paint();
+    if (busy) { frame = requestAnimationFrame(step); return; }
+    frame = last = 0;
+    if (!tgt.lift) reset();
+  };
+  const go = () => { if (!frame) frame = requestAnimationFrame(step); };
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !fine.matches) return;
+    if (!box) { const r = vis.getBoundingClientRect(); box = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width / 2, h: r.height / 2 }; }
+    if (!box.w) return;                            // composición oculta
+    vis.classList.add('is-3d');
+    tgt.ry = clamp((e.clientX - box.x) / box.w) * MAX_Y;
+    tgt.rx = clamp((box.y - e.clientY) / box.h) * MAX_X;
+    tgt.lift = 1;
+    go();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { tgt.rx = tgt.ry = tgt.lift = 0; go(); });
+  const forget = () => { box = null; };
+  window.addEventListener('scroll', forget, { passive: true });
+  window.addEventListener('resize', forget);
+  // si la ventana se achica a menos de 1280 px (o cambia una preferencia) en medio del movimiento, vuelve a reposo ya
+  if (fine.addEventListener) fine.addEventListener('change', () => { if (!fine.matches) reset(); });
+})();
 
 // Logos de clientes: se muestran solos cuando el archivo es un logo real (no el marcador de 1×1 px)
 document.querySelectorAll('.cli-logo').forEach(img => {

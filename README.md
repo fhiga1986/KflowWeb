@@ -104,6 +104,9 @@ Los colores están como variables en el `:root` de cada página. Negro = superfi
 - El cobalto **no** se usa para texto sobre negro (3,2:1): para eso está el azul hielo (8,9:1) o el lima (17,7:1).
 - Efectos: curvas de nivel (una máscara SVG generada, variable `--topo`), barra de vidrio, resplandores cobalto y un único
   destello sobre la promesa del título al cargar. Nada queda en movimiento y todo respeta "reducir movimiento".
+- Profundidad 3D de la portada (v5.1): con mouse o trackpad y desde 1280 px, el logo, el aro y las fichas se separan en capas
+  y miran hacia el cursor mientras se mueve sobre el hero; al salir vuelven a quedar planas. Solo CSS y JavaScript del propio
+  sitio, sin librerías. En celular, tableta y con "reducir movimiento", igual que antes. Variante en `--tilt` (CSS de la portada).
 - El titular y el subtítulo de la portada **no llevan animación de entrada**: son el texto más grande de la primera pantalla
   (el LCP que mide Google) y tienen que pintarse en el primer cuadro. La etiqueta, los botones y las garantías sí entran con `rise`.
 - `theme-color`, `color-scheme` y `site.webmanifest` van en negro `#030407`.
