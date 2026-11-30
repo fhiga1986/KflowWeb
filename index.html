@@ -744,6 +744,40 @@ a{color:var(--color-ice)}
   .hv-chip-b{--z:75px}
 }
 
+/* Llamado final con mouse (v5.2): mientras el cursor se mueve sobre el panel, sus curvas de nivel se desplazan en sentido
+   contrario y una luz lo sigue. Solo con mouse o trackpad y sin "reducir movimiento"; al salir del panel vuelve a quedar
+   como antes y el script borra lo que escribió. Las dos capas solo cambian de posición: no se vuelven a pintar */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .cta-box.is-live>.cta-relief,.cta-box.is-live>.cta-light{will-change:translate,scale,opacity}
+}
+
+/* Proceso que se dibuja (v5.2): la primera vez que los pasos entran en pantalla, la línea que los une se dibuja de
+   izquierda a derecha y el aro lima de cada número se enciende cuando la línea lo alcanza; en la tableta y el celular,
+   cada paso se enciende al aparecer y, en el celular, después se dibuja el tramo que baja al paso siguiente. Pasa una
+   sola vez y termina igual que antes. Lo arma el script (clase kf-armed) solo si los pasos todavía están más abajo de
+   la pantalla; sin script, con "reducir movimiento" o al imprimir, el proceso queda como antes. Solo cambian una escala
+   y el color de los aros: ni la maqueta ni el color de ningún texto. Las transiciones van solo en el estado dibujado:
+   armarlo es instantáneo (si no, los aros se apagarían despacio, con las mismas demoras).
+   (No usa animaciones ligadas al desplazamiento, animation-timeline: el validador del W3C todavía no las conoce) */
+@media screen and (prefers-reduced-motion:no-preference){
+  .steps.kf-armed::before{transform:scaleX(0);transform-origin:left center}
+  .steps.kf-armed.is-drawn::before{transform:none;transition:transform 1.2s linear}
+  .steps.kf-armed .step-n{border-color:rgba(var(--color-ice-rgb),.3)}
+  .steps.kf-armed .step.is-drawn .step-n{border-color:var(--color-accent);transition:border-color .3s ease-out}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (min-width:1025px){
+  .steps.kf-armed .step.is-drawn:nth-child(2) .step-n{transition-delay:.4s}
+  .steps.kf-armed .step.is-drawn:nth-child(3) .step-n{transition-delay:.8s}
+  .steps.kf-armed .step.is-drawn:nth-child(4) .step-n{transition-delay:1.2s}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (min-width:769px) and (max-width:1024px){
+  .steps.kf-armed .step.is-drawn:nth-child(even) .step-n{transition-delay:.15s}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:768px){
+  .steps.kf-armed .step:not(:last-child)::after{transform:scaleY(0);transform-origin:center top}
+  .steps.kf-armed .step.is-drawn:not(:last-child)::after{transform:none;transition:transform .5s ease-out .25s}
+}
+
 /* =====================================================
    FRANJA DE VALORES — banda cobalto (estática: sin marquesina en movimiento)
 ===================================================== */
@@ -863,8 +897,12 @@ a{color:var(--color-ice)}
    LLAMADO FINAL — panel cobalto con curvas de nivel
 ===================================================== */
 .cta-box{position:relative;overflow:hidden;max-width:960px;margin:0 auto;padding:72px 48px;text-align:center;border-radius:28px;background:radial-gradient(90% 130% at 50% 0%,var(--color-primary) 0%,var(--color-primary-deep) 82%);box-shadow:inset 0 0 0 1px rgba(var(--color-white-rgb),.16),var(--shadow-lg)}
-.cta-box::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--color-white);opacity:.2;-webkit-mask:var(--topo) 100% 50%/170% auto no-repeat;mask:var(--topo) 100% 50%/170% auto no-repeat}
+/* Curvas del llamado final (v5.2): capa propia (aria-hidden) que se puede mover, con las curvas pintadas de blanco como
+   imagen. Con máscara, o con la imagen dentro de una variable, el navegador la vuelve a pintar en cada cuadro */
+.cta-box>.cta-relief{position:absolute;inset:0;pointer-events:none;opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='1168' cy='478' r='860'%3E%3Cstop stop-color='%23FFFFFF' offset='.08'/%3E%3Cstop stop-color='%23FFFFFF' offset='.55' stop-opacity='.55'/%3E%3Cstop stop-color='%23FFFFFF' offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpath fill='none' stroke='url(%23g)' stroke-width='1.4' d='M664 0q0 0 48 29t70 35t48 8t230-22t271-37t66-13M0 549q0 0 76-47t100-70t39-44t18-48t-21-82t-30-90t4-68t32-68t23-32M1600 823q0 0-18 16t-52 39t-35 22M500 0q0 0 38 17t94 61t76 51t37 9t57 0t150-22t218-30t220-33t162-26t48-4M1600 615q0 0-12 40t-33 71t-50 58t-91 72t-62 44M0 633q0 0 123-67t211-134t110-90t27-34t-1-22t-69-48t-78-53t-22-33t-8-37t9-40t28-37t44-28t24-10M1600 445q0 0-22 87t-44 130t-66 84t-129 98t-86 56M0 712q0 0 40-26t140-78t182-112t176-110t156-104t100-70t86-34t108-29t177-25t227-30t158-18t50-1M777 900q0 0-46-4t-87 0t-40 4M1600 349q0 0-14 38t-36 125t-36 113t-26 45t-46 50t-92 71t-100 63t-78 34t-37 12M27 900q0 0-7-20t-6-42t14-45t32-41t52-41t120-67t178-114t180-114t158-101t99-75t83-38t108-29t254-33t228-22t55 7t25 6M944 900q0 0-102-21t-150-25t-92 2t-91 25t-46 19M168 900q0 0-18-12t-26-30t-4-37t20-37t40-36t102-59t154-110t180-127t169-112t89-72t66-34t88-30t242-28t228-14t52 15t30 29t7 44t-39 160t-50 170t-40 72t-76 74t-117 76t-125 56t-118 15t-194-29t-190-33t-103 3t-135 47t-89 39M1181 211q116-11 175-13t92 2t52 18t28 34t6 50t-20 108t-32 130t-46 90t-74 75t-94 61t-86 43t-72 25t-70 10t-95-6t-233-52t-194-50t-34-16t-15-25t3-35t19-45t31-45t46-42t108-66t138-98t84-72t58-34t72-26t153-21zM1122 241q78-11 146-13t107 2t63 14t36 28t14 38t1 50t-18 107t-38 117t-55 72t-78 58t-98 51t-90 35t-72 12t-90-4t-130-27t-132-43t-84-43t-32-33t-6-24t5-28t15-30t32-33t94-62t146-111t98-84t58-26t108-23zM1110 266q65-11 122-12t98 4t65 16t37 28t18 35t4 43t-9 82t-27 96t-46 67t-68 55t-92 48t-92 35t-78 16t-82 0t-100-19t-102-35t-72-40t-32-30t-8-23t8-34t86-78t140-122t89-82t50-27t91-23zM1140 284q34-4 80-4t80 6t58 16t36 27t20 49t3 74t-18 78t-37 62t-50 48t-67 40t-87 34t-90 24t-80 6t-78-10t-76-24t-61-32t-32-36t-3-34t56-66t108-116t78-82t45-27t53-20t62-13zM1152 308q31-3 67-2t63 8t47 16t31 25t20 40t6 57t-12 61t-26 53t-40 42t-50 34t-63 26t-75 20t-75 11t-65-1t-56-10t-46-20t-30-28t-8-32t48-93t66-100t40-43t44-30t52-21t62-13zM1122 342q28-7 56-8t54 2t48 12t36 19t24 30t12 38t-1 43t-12 42t-21 36t-30 30t-66 35t-104 26t-83 3t-45-12t-32-21t-17-33t3-49t21-63t31-52t34-35t42-26t50-17zM1119 372q24-7 65-8t71 13t39 23t15 23t7 30t-1 32t-21 43t-48 46t-71 29t-77 5t-56-16t-26-24t-13-30t1-40t14-43t24-35t33-28t44-20zM1129 407q19-7 43-9t44 6t34 18t19 30t1 36t-20 34t-35 28t-45 14t-42 2t-33-11t-23-19t-12-26t0-30t13-30t23-26t33-17z'/%3E%3C/svg%3E") 100% 50%/170% auto no-repeat}
 .cta-box>*{position:relative}
+/* Luz del llamado final (v5.2): un disco de luz que sigue al cursor sobre el panel. Invisible hasta que el mouse se mueve encima */
+.cta-box>.cta-light{position:absolute;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(var(--color-white-rgb),.13) 0%,rgba(var(--color-white-rgb),.05) 38%,transparent 70%)}
 .cta-box .h2 em{color:var(--color-accent)}
 .cta-box .lead{margin:16px auto 32px;color:var(--color-white)}
 .cta-live{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;padding:6px 14px;border-radius:999px;background:rgba(var(--color-bg-rgb),.34);border:1px solid rgba(var(--color-white-rgb),.3);font-family:var(--display);font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--color-white)}
@@ -988,7 +1026,7 @@ a{color:var(--color-ice)}
   .step-n{grid-row:1 / span 2;margin:0}
   .step p{max-width:none;margin:0}
   .cta-box{padding:52px 26px;border-radius:24px}
-  .cta-box::before{-webkit-mask-size:auto 130%;mask-size:auto 130%;-webkit-mask-position:74% 50%;mask-position:74% 50%}
+  .cta-box>.cta-relief{background-size:auto 130%;background-position:74% 50%}
   .svc-list{grid-template-columns:1fr}
   .svc-360{grid-template-columns:1fr;gap:16px;padding:28px 24px}
   .svc-360 .btn{width:100%}
@@ -1494,6 +1532,8 @@ a{color:var(--color-ice)}
 <section id="cta-final" class="section">
   <div class="container">
     <div class="cta-box">
+      <div class="cta-relief" aria-hidden="true"></div>
+      <div class="cta-light" aria-hidden="true"></div>
       <p class="cta-live reveal"><span class="live-dot" aria-hidden="true"></span>Disponible ahora&nbsp;· Perú, Uruguay y toda LATAM</p>
       <h2 class="h2 reveal d1">¿Listo para <em>escalar</em><br> tu negocio?</h2>
       <p class="lead reveal d2">Agenda una reunión gratuita. Sin compromiso, sin letra chica. Descubre cómo la tecnología puede multiplicar tus resultados.</p>
@@ -1889,6 +1929,77 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
   window.addEventListener('resize', forget);
   // si la ventana se achica a menos de 1280 px (o cambia una preferencia) en medio del movimiento, vuelve a reposo ya
   if (fine.addEventListener) fine.addEventListener('change', () => { if (!fine.matches) reset(); });
+})();
+
+// Llamado final (v5.2): mientras el cursor se mueve sobre el panel, sus curvas de nivel se desplazan en sentido contrario
+// (hasta 10 y 6 px, y crecen un 3 % para que su borde nunca se vea) y una luz lo sigue. Solo con mouse o trackpad y sin
+// "reducir movimiento"; al salir del panel vuelve a quedar como antes y el script borra lo que escribió.
+(() => {
+  const panel = document.querySelector('.cta-box');
+  const relief = panel && panel.querySelector('.cta-relief');
+  const light = panel && panel.querySelector('.cta-light');
+  const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  if (!relief || !light || !fine) return;
+  const cur = { x: 0, y: 0, lift: 0 }, tgt = { x: 0, y: 0, lift: 0 };
+  let r = null, frame = 0, last = 0;
+  const measure = () => { const b = panel.getBoundingClientRect(); r = { x: b.left, y: b.top, w: b.width, h: b.height }; };
+  const reset = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = last = 0;
+    cur.x = cur.y = cur.lift = tgt.x = tgt.y = tgt.lift = 0;
+    panel.classList.remove('is-live');
+    for (const pr of ['translate', 'scale']) relief.style.removeProperty(pr);
+    for (const pr of ['translate', 'opacity']) light.style.removeProperty(pr);
+  };
+  const paint = () => {
+    if (!r) measure();
+    relief.style.translate = `${(-cur.x * 10 * cur.lift).toFixed(1)}px ${(-cur.y * 6 * cur.lift).toFixed(1)}px`;
+    relief.style.scale = (1 + 0.03 * cur.lift).toFixed(4);
+    light.style.translate = `${((cur.x + 1) / 2 * r.w).toFixed(1)}px ${((cur.y + 1) / 2 * r.h).toFixed(1)}px`;
+    light.style.opacity = cur.lift.toFixed(3);
+  };
+  const step = now => {
+    const k = 1 - Math.pow(0.82, Math.min(64, now - (last || now - 16.7)) / 16.7);
+    last = now;
+    let busy = false;
+    for (const p in cur) {
+      cur[p] += (tgt[p] - cur[p]) * k;
+      if (Math.abs(tgt[p] - cur[p]) < 0.002) cur[p] = tgt[p]; else busy = true;
+    }
+    paint();
+    if (busy) { frame = requestAnimationFrame(step); return; }
+    frame = last = 0;
+    if (!tgt.lift) reset();
+  };
+  panel.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !fine.matches) return;
+    if (!r || !panel.classList.contains('is-live')) measure();
+    tgt.x = Math.max(-1, Math.min(1, (e.clientX - r.x) / r.w * 2 - 1));
+    tgt.y = Math.max(-1, Math.min(1, (e.clientY - r.y) / r.h * 2 - 1));
+    if (!panel.classList.contains('is-live')) { panel.classList.add('is-live'); cur.x = tgt.x; cur.y = tgt.y; }  // la luz aparece donde está el cursor
+    tgt.lift = 1;
+    if (!frame) frame = requestAnimationFrame(step);
+  }, { passive: true });
+  panel.addEventListener('pointerleave', () => { tgt.lift = 0; if (!frame) frame = requestAnimationFrame(step); });
+  const forget = () => { r = null; };
+  window.addEventListener('scroll', forget, { passive: true });
+  window.addEventListener('resize', forget);
+  if (fine.addEventListener) fine.addEventListener('change', () => { if (!fine.matches) reset(); });
+})();
+
+// Proceso (v5.2): la primera vez que los pasos entran en pantalla, la línea se dibuja y los aros se encienden (el CSS
+// dice cómo). Solo se arma si los pasos todavía están más abajo de la pantalla: si ya se ven (enlace a #proceso, recarga
+// a mitad de página), quedan como siempre, sin apagarse y volver a encenderse. Sin "reducir movimiento".
+(() => {
+  const steps = document.querySelector('.steps');
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)');
+  if (!steps || !calm || !calm.matches || !('IntersectionObserver' in window)) return;
+  if (steps.getBoundingClientRect().top < window.innerHeight) return;
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -25% 0px' });
+  steps.classList.add('kf-armed');
+  for (const el of [steps, ...steps.querySelectorAll('.step')]) io.observe(el);
 })();
 
 // Logos de clientes: se muestran solos cuando el archivo es un logo real (no el marcador de 1×1 px)

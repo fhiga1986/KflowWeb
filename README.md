@@ -107,6 +107,9 @@ Los colores están como variables en el `:root` de cada página. Negro = superfi
 - Profundidad 3D de la portada (v5.1): con mouse o trackpad y desde 1280 px, el logo, el aro y las fichas se separan en capas
   y miran hacia el cursor mientras se mueve sobre el hero; al salir vuelven a quedar planas. Solo CSS y JavaScript del propio
   sitio, sin librerías. En celular, tableta y con "reducir movimiento", igual que antes. Variante en `--tilt` (CSS de la portada).
+- Llamado final y proceso (v5.2): con mouse, las curvas de nivel del panel azul del final se desplazan y una luz sigue al
+  cursor; la primera vez que aparecen los pasos del proceso, la línea que los une se dibuja y cada aro se enciende (en
+  todos los dispositivos, una sola vez). Sin JavaScript o con "reducir movimiento", igual que antes.
 - El titular y el subtítulo de la portada **no llevan animación de entrada**: son el texto más grande de la primera pantalla
   (el LCP que mide Google) y tienen que pintarse en el primer cuadro. La etiqueta, los botones y las garantías sí entran con `rise`.
 - `theme-color`, `color-scheme` y `site.webmanifest` van en negro `#030407`.
