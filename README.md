@@ -3,8 +3,8 @@
 **HG Next Gen Solutions** · Perú · Uruguay · LATAM  
 Landing page institucional en HTML/CSS/JS puro — sin frameworks externos.  
 Lema: **Scale, Automate, Flow.**  
-Posicionamiento: consultora de marketing digital e IA (estrategia e implementación) con equipos en Perú y Uruguay para toda Latinoamérica.  
-El `<title>` de la portada sigue diciendo "Agencia de Marketing Digital e IA": es el término que se busca y no se cambia hasta abril de 2027.  
+Posicionamiento: agencia de marketing digital e IA que hace el trabajo que trae clientes (web, Google, contenido y WhatsApp automatizado), con equipos en Perú y Uruguay para toda Latinoamérica.  
+El `<title>` de la portada ("Agencia de Marketing Digital e IA") no se cambia hasta abril de 2027.  
 Idiomas: español (`/`), inglés (`/en/`) y portugués de Brasil (`/pt/`).
 
 ## 📁 Estructura del repositorio
