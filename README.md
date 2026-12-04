@@ -5,6 +5,7 @@ Landing page institucional en HTML/CSS/JS puro — sin frameworks externos.
 Lema: **Scale, Automate, Flow.**  
 Posicionamiento: agencia de marketing digital e IA que hace el trabajo que trae clientes (web, Google, contenido y WhatsApp automatizado), con equipos en Perú y Uruguay para toda Latinoamérica.  
 El `<title>` de la portada ("Agencia de Marketing Digital e IA") no se cambia hasta abril de 2027.  
+La etiqueta del H1 dice "Marketing digital y tecnología · Perú, Uruguay y LATAM" (v5.6, 04/12/2026): "agencia de marketing digital" sigue en el título, la descripción, el schema y el pie.  
 Idiomas: español (`/`), inglés (`/en/`) y portugués de Brasil (`/pt/`).
 
 ## 📁 Estructura del repositorio
