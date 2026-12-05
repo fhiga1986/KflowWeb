@@ -34,15 +34,18 @@ Idiomas: español (`/`), inglés (`/en/`) y portugués de Brasil (`/pt/`).
 ├── icon-192.png / icon-512.png ← Íconos de la app web (manifest), en círculo
 ├── og-image.jpg / og-image-v2.jpg / og-image-en.jpg / og-image-pt.jpg / kondorlogo1.png / kondorlogo2.png ← Versiones anteriores (paleta violeta), ya sin uso en las páginas
 │
-└── logos de clientes (reemplazar con logos reales):
-    ├── logo-save.webp              260×120px, fondo transparente
-    ├── logo-clinica-benavides.webp 260×120px, fondo transparente
-    ├── logo-black-diamond.webp     260×120px, fondo transparente
-    └── logo-good-way-clean.webp    260×120px, fondo transparente
+└── logos de clientes (oficiales, con permiso de cada cliente; v5.8):
+    ├── logo-save.webp              SAVE · tomasave.com
+    ├── logo-isanat.webp            ISANAT · isanat.pe
+    ├── logo-aquaflow.webp          Aquaflow · aquaflow.pe
+    ├── logo-black-diamond.webp     Black Diamond Estudio · blackdiamondestudio.pe
+    └── logo-amabilia.webp          Amabilia · amabilia.pe
 ```
 
-Mientras un logo de cliente sea el marcador de 1×1 px, la web muestra las iniciales del cliente.
-Al subir el logo real con el mismo nombre de archivo, aparece solo (no hay que tocar el código).
+Los arma `clientes/build_logos.py` del generador (fuera del repo) desde los archivos originales de cada cliente: encajados en
+384×168 px (unas 2,3 veces lo que ocupan en pantalla), sin cambiar colores ni proporciones. Se muestran sin placa, con sus colores,
+sobre la tarjeta; cargan diferidos (`loading="lazy"`) con su lugar reservado, y si uno no carga, la web muestra las iniciales
+del cliente. Un cliente nuevo se suma solo con su permiso.
 
 ## 🧩 Servicios (sección por pilares)
 
@@ -142,13 +145,13 @@ https://kondorflow.com/pago-exitoso.html
 | Email principal | Buscar `info@kondorflow.com` |
 | Google Analytics | Buscar `G-J55EJNXZVR` |
 | Redes sociales | Footer → comentario "Redes sociales" (añadir solo enlaces reales) |
-| Logos de clientes | Reemplazar archivos `.webp` |
+| Logos de clientes | Generador: `clientes/build_logos.py` y la lista de clientes en `index.tpl.html` |
 | Preguntas frecuentes | Cambiar la pregunta visible **y** la misma pregunta en el schema `FAQPage`, en las 3 versiones |
 | Textos de la página | Cambiarlos en `index.html`, `en/index.html` y `pt/index.html` |
 
 ## ✅ Checklist
 
-- [ ] Reemplazar logos de clientes `.webp` con logos reales
+- [x] Logos reales de los clientes, con permiso (v5.8, 05/12/2026)
 - [ ] Añadir URLs reales de redes sociales en el footer
 - [ ] Publicar una política de privacidad (el formulario recoge datos personales)
 - [ ] Crear o completar el Perfil de Empresa de Google (Google Business Profile)
@@ -166,4 +169,4 @@ https://kondorflow.com/pago-exitoso.html
 - Ventas: sales@kondorflow.com
 
 ---
-*Kondorflow © 2026 — HG Next Gen Solutions*
+*Kondorflow © 2025–2026 — HG Next Gen Solutions*

@@ -894,16 +894,15 @@ a{color:var(--color-ice)}
 /* =====================================================
    CLIENTES
 ===================================================== */
-.cli-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.cli-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:172px;padding:28px 20px;text-align:center;border-radius:var(--rl);background:var(--color-card);border:1px solid var(--color-border);transition:border-color var(--tr),box-shadow var(--tr)}
+.cli-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.cli-card{flex:0 1 calc((100% - 72px) / 5);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:172px;padding:28px 20px;text-align:center;border-radius:var(--rl);background:var(--color-card);border:1px solid var(--color-border);transition:border-color var(--tr),box-shadow var(--tr)}
 .cli-card:hover{border-color:rgba(var(--color-ice-rgb),.45);box-shadow:var(--shadow-sm)}
-.cli-logo-wrap{height:64px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.cli-logo{display:none;max-height:56px;max-width:140px;width:auto;object-fit:contain}
-.cli-mono{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:rgba(var(--color-primary-rgb),.34);border:1px solid rgba(var(--color-ice-rgb),.24);font-family:var(--display);font-size:1.25rem;font-weight:800;letter-spacing:-.01em;color:var(--color-white)}
-.has-logo .cli-logo{display:block}
-.has-logo .cli-mono{display:none}
-/* Un logo real suele estar hecho para fondo claro: va sobre una placa blanca */
-.has-logo .cli-logo-wrap{padding:4px 14px;border-radius:12px;background:var(--color-white)}
+.cli-logo-wrap{width:160px;max-width:100%;height:72px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.cli-logo{display:block;height:72px;width:auto;max-width:100%;object-fit:contain}
+.cli-mono{width:56px;height:56px;display:none;place-items:center;border-radius:16px;background:rgba(var(--color-primary-rgb),.34);border:1px solid rgba(var(--color-ice-rgb),.24);font-family:var(--display);font-size:1.25rem;font-weight:800;letter-spacing:-.01em;color:var(--color-white)}
+/* Sin placa: cada logo con sus colores sobre la tarjeta (v5.8). Si no carga, el script pone no-logo y van las iniciales */
+.no-logo .cli-logo{display:none}
+.no-logo .cli-mono{display:grid}
 .cli-name{font-family:var(--display);font-size:1rem;font-weight:600;color:var(--color-white)}
 .cli-type{margin-top:2px;font-size:.84rem;color:var(--color-text-muted)}
 
@@ -1038,7 +1037,7 @@ a{color:var(--color-ice)}
   :root{--pad:88px 24px}
   .steps{grid-template-columns:repeat(2,1fr);row-gap:44px}
   .steps::before{display:none}
-  .cli-grid{grid-template-columns:repeat(2,1fr)}
+  .cli-card{flex-basis:calc((100% - 36px) / 3)}
   .footer-grid{grid-template-columns:1fr 1fr}
   .ben-layout{gap:48px}
   .contact-layout{gap:48px}
@@ -1118,6 +1117,7 @@ a{color:var(--color-ice)}
   .strip-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;text-align:left}
   .strip-list li{align-items:flex-start;font-size:.84rem}
   .pillar{padding:26px 22px 20px}
+  .cli-card{flex-basis:calc((100% - 18px) / 2);padding:24px 14px}
   .cta-live{display:block;padding:0;border:0;background:none;letter-spacing:.05em;text-wrap:balance}
   .live-dot{display:inline-block;margin-right:8px;vertical-align:1px}
   .facts{padding:28px 20px}
@@ -1141,7 +1141,7 @@ a{color:var(--color-ice)}
   .nav-inner{padding:0 16px}
   .nav-logo{gap:10px}
   .strip-list{grid-template-columns:1fr}
-  .cli-grid{grid-template-columns:1fr}
+  .cli-card{padding:22px 10px}
   .fact{gap:12px;padding:14px}
   .fact dt{flex-basis:88px;font-size:1.75rem}
 }
@@ -1475,40 +1475,48 @@ a{color:var(--color-ice)}
       <p class="kicker reveal">Clientes</p>
       <h2 class="h2 reveal d1">Empresas que já crescem<br> <em>com a Kondorflow</em></h2>
     </div>
-    <!-- Logos: reemplaza los archivos logo-*.webp por los logos reales (≈260×120 px, fondo transparente).
-         Mientras sean marcadores de 1×1 px se muestran las iniciales; al subir el logo real aparece solo. -->
+    <!-- Logos oficiales de los clientes, con su permiso (05/12/2026). Los arma clientes/build_logos.py del generador.
+         Sin placa: cada logo con sus colores sobre la tarjeta. Si uno no carga, se muestran las iniciales. -->
     <ul class="cli-grid">
       <li class="cli-card reveal">
         <div class="cli-logo-wrap">
-          <img class="cli-logo" src="../logo-save.webp" alt="Logo da SAVE" decoding="async">
+          <img class="cli-logo" src="../logo-save.webp" alt="Logo da SAVE" width="168" height="168" loading="lazy" decoding="async">
           <span class="cli-mono" aria-hidden="true">S</span>
         </div>
         <p class="cli-name">SAVE</p>
-        <p class="cli-type">Tecnologia</p>
+        <p class="cli-type">Motorista particular</p>
       </li>
       <li class="cli-card reveal d1">
         <div class="cli-logo-wrap">
-          <img class="cli-logo" src="../logo-clinica-benavides.webp" alt="Logo da Clínica Benavides" decoding="async">
-          <span class="cli-mono" aria-hidden="true">CB</span>
+          <img class="cli-logo" src="../logo-isanat.webp" alt="Logo da ISANAT" width="168" height="168" loading="lazy" decoding="async">
+          <span class="cli-mono" aria-hidden="true">IS</span>
         </div>
-        <p class="cli-name">Clínica Benavides</p>
-        <p class="cli-type">Serviços de saúde</p>
+        <p class="cli-name">ISANAT</p>
+        <p class="cli-type">Escola de natação</p>
       </li>
       <li class="cli-card reveal d2">
         <div class="cli-logo-wrap">
-          <img class="cli-logo" src="../logo-black-diamond.webp" alt="Logo da Black Diamond" decoding="async">
-          <span class="cli-mono" aria-hidden="true">BD</span>
+          <img class="cli-logo" src="../logo-aquaflow.webp" alt="Logo da Aquaflow" width="168" height="168" loading="lazy" decoding="async">
+          <span class="cli-mono" aria-hidden="true">AQ</span>
         </div>
-        <p class="cli-name">Black Diamond</p>
-        <p class="cli-type">Empresa premium</p>
+        <p class="cli-name">Aquaflow</p>
+        <p class="cli-type">Academia de natação</p>
       </li>
       <li class="cli-card reveal d3">
         <div class="cli-logo-wrap">
-          <img class="cli-logo" src="../logo-good-way-clean.webp" alt="Logo da Good Way Clean" decoding="async">
-          <span class="cli-mono" aria-hidden="true">GW</span>
+          <img class="cli-logo" src="../logo-black-diamond.webp" alt="Logo da Black Diamond Estudio" width="168" height="168" loading="lazy" decoding="async">
+          <span class="cli-mono" aria-hidden="true">BD</span>
         </div>
-        <p class="cli-name">Good Way Clean</p>
-        <p class="cli-type">Serviços de limpeza</p>
+        <p class="cli-name">Black Diamond Estudio</p>
+        <p class="cli-type">Arquitetura e interiores</p>
+      </li>
+      <li class="cli-card reveal d4">
+        <div class="cli-logo-wrap">
+          <img class="cli-logo" src="../logo-amabilia.webp" alt="Logo da Amabilia" width="356" height="168" loading="lazy" decoding="async">
+          <span class="cli-mono" aria-hidden="true">AM</span>
+        </div>
+        <p class="cli-name">Amabilia</p>
+        <p class="cli-type">Acessórios feitos à mão</p>
       </li>
     </ul>
   </div>
@@ -1737,7 +1745,7 @@ a{color:var(--color-ice)}
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© <span id="yr">2026</span> <strong>Kondorflow</strong> · HG Next Gen Solutions · Peru · Uruguai. Todos os direitos reservados.</p>
+      <p>© 2025–<span id="yr">2026</span> <strong>Kondorflow</strong> · HG Next Gen Solutions · Peru · Uruguai. Todos os direitos reservados.</p>
     </div>
   </div>
 
@@ -2048,9 +2056,12 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
   for (const el of [steps, ...items]) io.observe(el);
 })();
 
-// Logos de clientes: se muestran solos cuando el archivo es un logo real (no el marcador de 1×1 px)
+// Logos de clientes: se ven siempre (cargan diferidos, con su lugar reservado); si uno no carga o es un marcador
+// de 1×1 px, van las iniciales
 document.querySelectorAll('.cli-logo').forEach(img => {
-  const check = () => { if (img.naturalWidth > 2) img.closest('.cli-card').classList.add('has-logo'); };
+  const sinLogo = () => img.closest('.cli-card').classList.add('no-logo');
+  const check = () => { if (img.naturalWidth <= 2) sinLogo(); };
+  img.addEventListener('error', sinLogo, { once: true });
   if (img.complete) check(); else img.addEventListener('load', check, { once: true });
 });
 
