@@ -1,11 +1,11 @@
 # Kondorflow — Sitio Web Oficial
 
-**HG Next Gen Solutions** · Perú · Uruguay · LATAM  
+**HG Next Gen Solutions** · Uruguay · Perú · LATAM · España · EE. UU.  
 Landing page institucional en HTML/CSS/JS puro — sin frameworks externos.  
 Lema: **Scale, Automate, Flow.**  
-Posicionamiento: agencia de marketing digital, IA y TI que hace el trabajo que trae clientes (web, Google, contenido y WhatsApp automatizado) y es el área de TI de las empresas que no la tienen, con equipos en Perú y Uruguay para toda Latinoamérica.  
-El `<title>` de la portada ("Agencia de Marketing Digital e IA") no se cambia hasta abril de 2027.  
-La etiqueta del H1 dice "Marketing digital, ingeniería y TI · Perú, Uruguay y LATAM" (v5.7, 04/12/2026; en la v5.6, "Marketing digital y tecnología"): "agencia de marketing digital" sigue en el título, la descripción, el schema y el pie.  
+Posicionamiento: agencia de marketing digital, IA y TI que hace el trabajo que trae clientes (web, Google, contenido y WhatsApp automatizado) y es el área de TI de las empresas que no la tienen, con equipos en Uruguay y Perú para empresas de Latinoamérica, España y Estados Unidos (atención remota; sin sedes en España ni en EE. UU.). Uruguay va siempre antes que Perú (v5.9, 08/12/2026, pedido de Fernando).  
+El `<title>` de la portada ("Agencia de Marketing Digital e IA | Uruguay, Perú y LATAM") no se cambia hasta abril de 2027; el 08/12/2026 solo se invirtió el orden de los países (decisión de Fernando).  
+La etiqueta del H1 dice "Marketing digital, ingeniería y TI · Uruguay, Perú, LATAM, España y EE. UU." (v5.9, 08/12/2026; desde la v5.7, 04/12/2026, "ingeniería y TI"; en la v5.6, "Marketing digital y tecnología"): "agencia de marketing digital" sigue en el título, la descripción, el schema y el pie.  
 Idiomas: español (`/`), inglés (`/en/`) y portugués de Brasil (`/pt/`).
 
 ## 📁 Estructura del repositorio
@@ -25,14 +25,16 @@ Idiomas: español (`/`), inglés (`/en/`) y portugués de Brasil (`/pt/`).
 ├── robots.txt                  ← Permisos para buscadores
 ├── site.webmanifest            ← Config PWA (íconos icon-192 / icon-512)
 │
-├── og-image-es-v3.jpg          ← Imagen al compartir en redes y WhatsApp (1200×630), español (v5.0: negro, cobalto y lima)
-├── og-image-en-v3.jpg / og-image-pt-v3.jpg ← La misma imagen en inglés y en portugués
+├── og-image-es-v4.jpg          ← Imagen al compartir en redes y WhatsApp (1200×630), español (v5.9: Uruguay, Perú, LATAM,
+│                                 España y EE. UU.; negro, cobalto y lima)
+├── og-image-en-v4.jpg / og-image-pt-v4.jpg ← La misma imagen en inglés y en portugués
 ├── kondorlogo-circular.png     ← Logo en círculo con aro lima, 1024 px (datos estructurados: lo que Google asocia a la marca)
 ├── kondorlogo1.webp            ← Logo cóndor 640 px (barra, hero, menú y pie; el CSS lo recorta en círculo en barra y pie)
 ├── favicon.ico (16/32/48) / favicon-16x16.png / favicon-32x32.png / favicon-96x96.png ← Logo en círculo con aro lima
 ├── apple-touch-icon.png        ← 180 px, fondo cobalto sin transparencia (iOS pone negro en lo transparente)
 ├── icon-192.png / icon-512.png ← Íconos de la app web (manifest), en círculo
 ├── og-image.jpg / og-image-v2.jpg / og-image-en.jpg / og-image-pt.jpg / kondorlogo1.png / kondorlogo2.png ← Versiones anteriores (paleta violeta), ya sin uso en las páginas
+├── og-image-es-v3.jpg / og-image-en-v3.jpg / og-image-pt-v3.jpg ← Imagen al compartir de la v5.0 a la v5.8 («Perú · Uruguay · LATAM»), ya sin uso en las páginas
 │
 └── logos de clientes (oficiales, con permiso de cada cliente; v5.8):
     ├── logo-save.webp              SAVE · tomasave.com
@@ -91,7 +93,8 @@ y en las opciones del formulario (`servicio`).
   **Si se cambian otra vez, subir a `?v=4` en las 8 páginas**: Google pide que la dirección del favicon no cambie seguido.
 - Google toma el favicon de la página de inicio. Tarda de días a semanas en actualizarlo; se acelera pidiendo la
   indexación de `https://kondorflow.com/` en Search Console (Inspección de URL).
-- La imagen social lleva versión en el nombre cuando cambia (`og-image-es-v3.jpg`): WhatsApp y Facebook la guardan por dirección.
+- La imagen social lleva versión en el nombre cuando cambia (`og-image-es-v4.jpg`): WhatsApp y Facebook la guardan por dirección.
+  Después de publicarla, pasar `https://kondorflow.com/` por el depurador de Facebook (Sharing Debugger) para refrescarla.
 
 ## 🎨 Sistema de diseño (v5 · tema oscuro)
 
@@ -152,6 +155,7 @@ https://kondorflow.com/pago-exitoso.html
 ## ✅ Checklist
 
 - [x] Logos reales de los clientes, con permiso (v5.8, 05/12/2026)
+- [x] Uruguay antes que Perú, y España y Estados Unidos en la cobertura (v5.9, 08/12/2026)
 - [ ] Añadir URLs reales de redes sociales en el footer
 - [ ] Publicar una política de privacidad (el formulario recoge datos personales)
 - [ ] Crear o completar el Perfil de Empresa de Google (Google Business Profile)
