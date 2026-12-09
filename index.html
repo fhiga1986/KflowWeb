@@ -1443,12 +1443,12 @@ a{color:var(--color-ice)}
       <!-- Video de la portada (v6.1, video/build_ranking.py): decorativo, sin sonido; lo arranca el script una sola vez -->
       <figure class="ben-media reveal d1" aria-hidden="true">
         <picture>
-          <source srcset="ranking-v1-fin.webp" media="(prefers-reduced-motion: reduce)" width="1280" height="720">
-          <img src="ranking-v1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <source srcset="ranking-v2-fin.webp" media="(prefers-reduced-motion: reduce)" width="1280" height="720">
+          <img src="ranking-v2.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
         </picture>
         <video muted playsinline preload="none">
-          <source src="ranking-v1-av1.mp4" type="video/mp4; codecs=&quot;av01.0.05M.08&quot;">
-          <source src="ranking-v1.mp4" type="video/mp4">
+          <source src="ranking-v2-av1.mp4" type="video/mp4; codecs=&quot;av01.0.05M.08&quot;">
+          <source src="ranking-v2.mp4" type="video/mp4">
         </video>
       </figure>
       <aside class="facts reveal d2" aria-labelledby="facts-title">
@@ -2093,11 +2093,12 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
   for (const el of [steps, ...items]) io.observe(el);
 })();
 
-// Video de la portada (v6.1): se carga y se reproduce una sola vez, sin sonido, cuando la mitad del cuadro entra en
-// pantalla, y queda quieto en su último cuadro. Hasta que arranca se ve la imagen fija, que es su primer cuadro: el cambio
-// no se nota. Con "reducir movimiento" (lo resuelve el <picture>), ahorro de datos o 2G no se descarga y queda la imagen
-// del último cuadro, con Kondorflow ya en el puesto 1. Sin JavaScript, o si el navegador no deja reproducir, queda el
-// primer cuadro.
+// Video de la portada (v6.1): se reproduce una sola vez, sin sonido, cuando la persona llega a él: tiene que estar entero
+// en pantalla (o casi, en pantallas bajas), por encima del 15 % inferior, y quedarse ahí medio segundo; si pasa de largo
+// con el scroll, no arranca. Si sale de pantalla a mitad de camino se pausa y sigue al volver, así se ve completo. Queda
+// quieto en su último cuadro. Hasta que arranca se ve la imagen fija, que es su primer cuadro: el cambio no se nota. Con
+// "reducir movimiento" (lo resuelve el <picture>), ahorro de datos o 2G no se descarga y queda la imagen del último
+// cuadro, con Kondorflow ya en el puesto 1. Sin JavaScript, o si el navegador no deja reproducir, queda el primer cuadro.
 (() => {
   const fig = document.querySelector('.ben-media');
   const video = fig && fig.querySelector('video');
@@ -2110,12 +2111,24 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
   }
   video.muted = true;
   video.addEventListener('playing', () => fig.classList.add('is-playing'), { once: true });
+  let inView = false, timer = 0;
+  const arm = () => {
+    if (timer || !inView || document.hidden || !video.paused || video.ended) return;
+    timer = setTimeout(() => {
+      timer = 0;
+      if (!inView || document.hidden || video.ended) return;
+      const p = video.play();
+      if (p) p.catch(() => {});
+    }, 500);
+  };
   const io = new IntersectionObserver(entries => {
-    if (!entries.some(e => e.isIntersecting)) return;
-    io.disconnect();
-    const p = video.play();
-    if (p) p.catch(() => {});
-  }, { threshold: .5 });
+    const e = entries[entries.length - 1];
+    inView = e.isIntersecting && (e.intersectionRatio >= .98 || (e.rootBounds && e.intersectionRect.height >= e.rootBounds.height * .8));
+    if (inView) arm();
+    else { clearTimeout(timer); timer = 0; if (!video.paused && !video.ended) video.pause(); }
+  }, { threshold: [0, .25, .5, .75, .9, .98, 1], rootMargin: '0px 0px -15% 0px' });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!video.paused) video.pause(); } else arm(); });
+  video.addEventListener('ended', () => io.disconnect(), { once: true });
   io.observe(fig);
 })();
 
