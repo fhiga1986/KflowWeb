@@ -888,18 +888,17 @@ a{color:var(--color-ice)}
 .fact{padding:20px 18px;border-radius:14px;background:rgba(var(--color-bg-rgb),.6);border:1px solid var(--color-border)}
 .fact dt{font-family:var(--display);font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--color-white);font-variant-numeric:lining-nums}
 .fact dd{margin-top:8px;font-size:.84rem;line-height:1.5;color:var(--color-text-muted)}
-/* Video de marca (v6.0): la cumbre de las curvas de nivel en 3D (el mismo relieve que está detrás del cóndor), animada con
-   Higgsfield y preparada con video/build_video.py. Va arriba de "Lo que puedes esperar": en computadora ocupa el aire que
-   tenía esa columna; en tableta y celular queda entre los beneficios y las cifras. El lugar queda reservado
-   (aspect-ratio), así que no mueve nada al cargar. Primero se ve la imagen fija (diferida, como los logos de clientes); el
-   video, sin sonido ni controles, lo arranca el script una sola vez, cuando aparece, y queda quieto en su último cuadro:
-   nada queda en movimiento. Es decorativo (aria-hidden) y lleva la etiqueta de contenido hecho con IA (regla de la marca) */
+/* Video de la portada (v6.1): un resultado de búsqueda que sube al puesto 1, hecho con código (video/build_ranking.py, sin
+   IA). Va arriba de "Lo que puedes esperar": en computadora ocupa el aire que tenía esa columna; en tableta y celular queda
+   entre los beneficios y las cifras. El lugar queda reservado (aspect-ratio), así que no mueve nada al cargar. Primero se
+   ve la imagen fija (diferida, como los logos de clientes); el video, sin sonido ni controles, lo arranca el script una
+   sola vez, cuando aparece, y queda quieto en su último cuadro: nada queda en movimiento. Con "reducir movimiento" o
+   ahorro de datos se ve directamente el último cuadro (Kondorflow ya en el puesto 1). Es decorativo (aria-hidden) */
 .ben-side{display:grid;gap:20px}
 .ben-media{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:var(--rl);background:var(--color-bg);border:1px solid rgba(var(--color-ice-rgb),.22);box-shadow:var(--shadow-lg)}
 .ben-media img,.ben-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ben-media video{opacity:0;transition:opacity .3s ease-out}
 .ben-media.is-playing video{opacity:1}
-.ai-tag{position:absolute;left:12px;bottom:12px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(var(--color-bg-rgb),.72);border:1px solid rgba(var(--color-ice-rgb),.26);font-size:.75rem;font-weight:500;line-height:1.4;color:var(--color-text)}
 
 /* =====================================================
    PROCESO — línea de tiempo
@@ -1070,7 +1069,7 @@ a{color:var(--color-ice)}
   .hero-inner{grid-template-columns:1fr;gap:48px}
   .hero-visual{margin:0 auto;max-width:400px}
   .ben-layout,.faq-layout,.contact-layout{grid-template-columns:1fr}
-  .ben-media{aspect-ratio:2/1}   /* en una columna, una banda: la cumbre a la vista sin ocupar toda la pantalla */
+  .ben-media{aspect-ratio:2/1}   /* en una columna, una banda: el video a la vista sin ocupar toda la pantalla */
   .faq-intro{position:static}
 }
 @media (max-width:768px){
@@ -1441,14 +1440,16 @@ a{color:var(--color-ice)}
       </ul>
     </div>
     <div class="ben-side">
-      <!-- Video de marca (v6.0, video/build_video.py): decorativo, sin sonido; lo arranca el script una sola vez -->
+      <!-- Video de la portada (v6.1, video/build_ranking.py): decorativo, sin sonido; lo arranca el script una sola vez -->
       <figure class="ben-media reveal d1" aria-hidden="true">
-        <img src="../cumbre-v1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <picture>
+          <source srcset="../ranking-v1-fin.webp" media="(prefers-reduced-motion: reduce)" width="1280" height="720">
+          <img src="../ranking-v1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        </picture>
         <video muted playsinline preload="none">
-          <source src="../cumbre-v1-av1.mp4" type="video/mp4; codecs=&quot;av01.0.05M.08&quot;">
-          <source src="../cumbre-v1.mp4" type="video/mp4">
+          <source src="../ranking-v1-av1.mp4" type="video/mp4; codecs=&quot;av01.0.05M.08&quot;">
+          <source src="../ranking-v1.mp4" type="video/mp4">
         </video>
-        <figcaption class="ai-tag">Animação criada com IA</figcaption>
       </figure>
       <aside class="facts reveal d2" aria-labelledby="facts-title">
         <p class="facts-title" id="facts-title">O que você pode esperar</p>
@@ -2092,17 +2093,21 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
   for (const el of [steps, ...items]) io.observe(el);
 })();
 
-// Video de marca (v6.0): se carga y se reproduce una sola vez, sin sonido, cuando la mitad del cuadro entra en pantalla, y
-// queda quieto en su último cuadro. Hasta que arranca se ve la imagen fija, que es su primer cuadro: el cambio no se nota.
-// Sin JavaScript, con "reducir movimiento", con ahorro de datos o en 2G no se descarga y queda la imagen; si el navegador
-// no deja reproducir (por ejemplo, el iPhone en modo de bajo consumo), también.
+// Video de la portada (v6.1): se carga y se reproduce una sola vez, sin sonido, cuando la mitad del cuadro entra en
+// pantalla, y queda quieto en su último cuadro. Hasta que arranca se ve la imagen fija, que es su primer cuadro: el cambio
+// no se nota. Con "reducir movimiento" (lo resuelve el <picture>), ahorro de datos o 2G no se descarga y queda la imagen
+// del último cuadro, con Kondorflow ya en el puesto 1. Sin JavaScript, o si el navegador no deja reproducir, queda el
+// primer cuadro.
 (() => {
   const fig = document.querySelector('.ben-media');
   const video = fig && fig.querySelector('video');
   const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)');
   const net = navigator.connection;
   if (!video || !calm || !calm.matches || !('IntersectionObserver' in window)) return;
-  if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) return;
+  if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) {
+    fig.querySelector('img').src = fig.querySelector('source[media]').srcset;
+    return;
+  }
   video.muted = true;
   video.addEventListener('playing', () => fig.classList.add('is-playing'), { once: true });
   const io = new IntersectionObserver(entries => {
