@@ -888,6 +888,18 @@ a{color:var(--color-ice)}
 .fact{padding:20px 18px;border-radius:14px;background:rgba(var(--color-bg-rgb),.6);border:1px solid var(--color-border)}
 .fact dt{font-family:var(--display);font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--color-white);font-variant-numeric:lining-nums}
 .fact dd{margin-top:8px;font-size:.84rem;line-height:1.5;color:var(--color-text-muted)}
+/* Video de marca (v6.0): la cumbre de las curvas de nivel en 3D (el mismo relieve que está detrás del cóndor), animada con
+   Higgsfield y preparada con video/build_video.py. Va arriba de "Lo que puedes esperar": en computadora ocupa el aire que
+   tenía esa columna; en tableta y celular queda entre los beneficios y las cifras. El lugar queda reservado
+   (aspect-ratio), así que no mueve nada al cargar. Primero se ve la imagen fija (diferida, como los logos de clientes); el
+   video, sin sonido ni controles, lo arranca el script una sola vez, cuando aparece, y queda quieto en su último cuadro:
+   nada queda en movimiento. Es decorativo (aria-hidden) y lleva la etiqueta de contenido hecho con IA (regla de la marca) */
+.ben-side{display:grid;gap:20px}
+.ben-media{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:var(--rl);background:var(--color-bg);border:1px solid rgba(var(--color-ice-rgb),.22);box-shadow:var(--shadow-lg)}
+.ben-media img,.ben-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ben-media video{opacity:0;transition:opacity .3s ease-out}
+.ben-media.is-playing video{opacity:1}
+.ai-tag{position:absolute;left:12px;bottom:12px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(var(--color-bg-rgb),.72);border:1px solid rgba(var(--color-ice-rgb),.26);font-size:.75rem;font-weight:500;line-height:1.4;color:var(--color-text)}
 
 /* =====================================================
    PROCESO — línea de tiempo
@@ -1058,6 +1070,7 @@ a{color:var(--color-ice)}
   .hero-inner{grid-template-columns:1fr;gap:48px}
   .hero-visual{margin:0 auto;max-width:400px}
   .ben-layout,.faq-layout,.contact-layout{grid-template-columns:1fr}
+  .ben-media{aspect-ratio:2/1}   /* en una columna, una banda: la cumbre a la vista sin ocupar toda la pantalla */
   .faq-intro{position:static}
 }
 @media (max-width:768px){
@@ -1131,6 +1144,7 @@ a{color:var(--color-ice)}
   .cli-card{flex-basis:calc((100% - 18px) / 2);padding:24px 14px}
   .cta-live{display:block;padding:0;border:0;background:none;letter-spacing:.05em;text-wrap:balance}
   .live-dot{display:inline-block;margin-right:8px;vertical-align:1px}
+  .ben-media{aspect-ratio:4/3}
   .facts{padding:28px 20px}
   .facts-grid{grid-template-columns:1fr;gap:10px}
   .fact{display:flex;align-items:center;gap:16px;padding:16px 18px}
@@ -1167,7 +1181,7 @@ a{color:var(--color-ice)}
 @media print{
   *,*::before,*::after{background:none!important;box-shadow:none!important;color:#000!important;-webkit-text-fill-color:#000!important;animation:none!important}
   .js .reveal{opacity:1!important;transform:none!important}
-  .site-nav,.mob-menu,.wa,.hero-visual,.skip{display:none!important}
+  .site-nav,.mob-menu,.wa,.hero-visual,.skip,.ben-media{display:none!important}
 }
 </style>
 </head>
@@ -1426,16 +1440,27 @@ a{color:var(--color-ice)}
         </li>
       </ul>
     </div>
-    <aside class="facts reveal d2" aria-labelledby="facts-title">
-      <p class="facts-title" id="facts-title">Lo que puedes esperar</p>
-      <p class="facts-sub">Así trabajamos con cada cliente, desde el primer día.</p>
-      <dl class="facts-grid">
-        <div class="fact"><dt>5–10</dt><dd>días hábiles para lanzar tu landing page</dd></div>
-        <div class="fact"><dt>24/7</dt><dd>agentes y chatbots de IA atendiendo a tus clientes</dd></div>
-        <div class="fact"><dt>1</dt><dd>solo equipo para marketing, IA, software y datos</dd></div>
-        <div class="fact"><dt>100&nbsp;%</dt><dd>remoto, para empresas de LATAM, España y EE.&nbsp;UU.</dd></div>
-      </dl>
-    </aside>
+    <div class="ben-side">
+      <!-- Video de marca (v6.0, video/build_video.py): decorativo, sin sonido; lo arranca el script una sola vez -->
+      <figure class="ben-media reveal d1" aria-hidden="true">
+        <img src="cumbre-v1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <video muted playsinline preload="none">
+          <source src="cumbre-v1-av1.mp4" type="video/mp4; codecs=&quot;av01.0.05M.08&quot;">
+          <source src="cumbre-v1.mp4" type="video/mp4">
+        </video>
+        <figcaption class="ai-tag">Animación creada con IA</figcaption>
+      </figure>
+      <aside class="facts reveal d2" aria-labelledby="facts-title">
+        <p class="facts-title" id="facts-title">Lo que puedes esperar</p>
+        <p class="facts-sub">Así trabajamos con cada cliente, desde el primer día.</p>
+        <dl class="facts-grid">
+          <div class="fact"><dt>5–10</dt><dd>días hábiles para lanzar tu landing page</dd></div>
+          <div class="fact"><dt>24/7</dt><dd>agentes y chatbots de IA atendiendo a tus clientes</dd></div>
+          <div class="fact"><dt>1</dt><dd>solo equipo para marketing, IA, software y datos</dd></div>
+          <div class="fact"><dt>100&nbsp;%</dt><dd>remoto, para empresas de LATAM, España y EE.&nbsp;UU.</dd></div>
+        </dl>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -2065,6 +2090,28 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
   }, { rootMargin: '0px 0px -25% 0px' });
   steps.classList.add('kf-armed');
   for (const el of [steps, ...items]) io.observe(el);
+})();
+
+// Video de marca (v6.0): se carga y se reproduce una sola vez, sin sonido, cuando la mitad del cuadro entra en pantalla, y
+// queda quieto en su último cuadro. Hasta que arranca se ve la imagen fija, que es su primer cuadro: el cambio no se nota.
+// Sin JavaScript, con "reducir movimiento", con ahorro de datos o en 2G no se descarga y queda la imagen; si el navegador
+// no deja reproducir (por ejemplo, el iPhone en modo de bajo consumo), también.
+(() => {
+  const fig = document.querySelector('.ben-media');
+  const video = fig && fig.querySelector('video');
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const net = navigator.connection;
+  if (!video || !calm || !calm.matches || !('IntersectionObserver' in window)) return;
+  if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) return;
+  video.muted = true;
+  video.addEventListener('playing', () => fig.classList.add('is-playing'), { once: true });
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    const p = video.play();
+    if (p) p.catch(() => {});
+  }, { threshold: .5 });
+  io.observe(fig);
 })();
 
 // Logos de clientes: se ven siempre (cargan diferidos, con su lugar reservado); si uno no carga o es un marcador
